@@ -1,0 +1,31 @@
+<% layout("/layout/boilerplate") %>
+
+<div class="row mt-4">
+    <div class="col-md-8 offset-md-2">
+        <h2>Edit Review</h2>
+        <form action="/listing/<%= listingId %>/reviews/<%= review._id %>/edit" method="POST" class="needs-validation" novalidate>
+            <label for="rating" class="form-label">Rating</label>
+            <fieldset class="starability-slot">
+                <input type="radio" id="edit-rate1" name="rating" value="1" <%= review.rating === 1 ? 'checked' : '' %> required>
+                <label for="edit-rate1" title="Terrible">1 star</label>
+                <input type="radio" id="edit-rate2" name="rating" value="2" <%= review.rating === 2 ? 'checked' : '' %>>
+                <label for="edit-rate2" title="Not good">2 stars</label>
+                <input type="radio" id="edit-rate3" name="rating" value="3" <%= review.rating === 3 ? 'checked' : '' %>>
+                <label for="edit-rate3" title="Average">3 stars</label>
+                <input type="radio" id="edit-rate4" name="rating" value="4" <%= review.rating === 4 ? 'checked' : '' %>>
+                <label for="edit-rate4" title="Very good">4 stars</label>
+                <input type="radio" id="edit-rate5" name="rating" value="5" <%= review.rating === 5 ? 'checked' : '' %>>
+                <label for="edit-rate5" title="Amazing">5 stars</label>
+            </fieldset>
+
+            <div class="mb-3">
+                <label for="comment" class="form-label">Comment</label>
+                <textarea name="comment" id="comment" class="form-control" required><%= review.comment %></textarea>
+                <div class="invalid-feedback">Please enter a comment.</div>
+            </div>
+
+            <button type="submit" class="btn btn-dark">Update Review</button>
+            <a href="/listing/<%= listingId %>" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

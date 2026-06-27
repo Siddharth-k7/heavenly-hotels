@@ -1,0 +1,37 @@
+<nav class="navbar navbar-expand-lg bg-body-white border-bottom sticky-top ">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+      <img src="/img/logo.svg" height="42" width="42" alt="Heavenly Hotels Logo">
+      <span style="font-size:1.2rem; font-weight:700; color:#c9a96e; letter-spacing:0.03em;">Heavenly Hotels</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav"></ul>
+
+
+      <div class="navbar-nav  ms-auto">
+
+        <form class="d-flex" action="/" method="GET" role="search">
+          <input class="form-control me-2 search-inp" type="search" name="search" placeholder="Search destination" aria-label="Search" />
+          <button class="btn search" type="submit"><i
+              class="fa-solid fa-magnifying-glass"></i>Search</button>
+        </form>
+
+      </div>
+
+      <div class=" navbar-nav ms-auto">
+        <a class="nav-link  font" href="/listing/create">Create Listing</a>
+        <% if(!currUser) { %>
+          <a class="nav-link font" href="/user/signup"><b>Sign Up</b></a>
+          <a class="nav-link font" href="/user/login"><b>Login</b></a>
+          <% } %>
+            <% if(currUser) { %>
+              <a class="nav-link font" href="/user/logout">Logout</a>
+              <% } %>
+      </div>
+
+    </div>
+</nav>

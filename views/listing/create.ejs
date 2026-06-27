@@ -1,0 +1,99 @@
+<% layout("/layout/boilerplate") %>
+
+  <body>
+    <div class="row">
+      <div class="col-8 offset-2">
+        <h1>Create Listing</h1>
+        <form method="post" action="/listing/create" class=" needs-validation" novalidate enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" name="title" placeholder="Title" class="form-control" required>
+            <div class="valid-feedback"> good title</div>
+            <div class="invalid-feedback">
+              Please enter a title.
+            </div>
+
+          </div>
+          
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <input type="text" name="description" placeholder="Description" class="form-control" required>
+            <div class="valid-feedback"> good description</div>
+            <div class="invalid-feedback">
+              Please enter a short description.
+            </div>
+
+          </div>
+
+          <div class="row">
+
+            <div class="mb-3 col-md-4">
+              <label for="price" class="form-label">Price</label>
+              <input type="number" name="price" placeholder="Price" class="form-control" required>
+              <div class="valid-feedback"> good price</div>
+              <div class="invalid-feedback">
+                Please enter a price.
+              </div>
+
+            </div>
+            <div class="invalid-feedback">
+              price is should be valid.
+            </div>
+
+            <div class="mb-3 col-md-4">
+              <label for="country" class="form-label">Country</label>
+              <input type="text" name="country" placeholder="Country" class="form-control" required>
+              <div class="valid-feedback"> good country</div>
+              <div class="invalid-feedback">
+                Please enter a country.
+              </div>
+
+            </div>
+
+          </div>
+          <div class="mb-3 ">
+            <label for="location" class="form-label">Location</label>
+            <input type="text" name="location" placeholder="Location" class="form-control" required>
+            <div class="valid-feedback"> good location</div>
+            <div class="invalid-feedback">
+              Please enter a location.
+            </div>
+
+          </div>
+          <div class="invalid-feedback">
+            location is should be valid.
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Category</label>
+            <div class="category-picker">
+              <% categories.forEach((category, index) => { %>
+                <input type="radio" class="btn-check" name="category" id="category-<%= index %>" value="<%= category.name %>" <%= index === 0 ? 'checked' : '' %> required>
+                <label class="category-option" for="category-<%= index %>">
+                  <i class="<%= category.icon %>"></i>
+                  <span><%= category.name %></span>
+                </label>
+              <% }) %>
+            </div>
+            <div class="invalid-feedback">
+              Please select a category.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="image" class="form-label">Image</label>
+            <input type="file" name="image" class="form-control" required>
+            <div class="valid-feedback"> good image</div>
+            <div class="invalid-feedback">
+              Please enter a image.
+            </div>
+
+          </div>
+
+          <button type="submit" class="btn btn-primary">Create Listing</button>
+        </form>
+      </div>
+    </div>
+
+  </body>

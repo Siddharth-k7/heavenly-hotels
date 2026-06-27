@@ -1,0 +1,99 @@
+<% layout("/layout/boilerplate") %>
+
+    <body>
+        <div class="row col-120">
+            <div class="col offset-4">
+                <div class="card listing-card" style="width: 25rem;">
+                    <img src="<%=data.image.url%>" class="card-img-top show-img" alt="listing_image"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHRyYXZlbHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=2070&q=80';">
+                    <div class="card-body">
+                        <h6>Owned by <%= data.owner ? data.owner.username : "Heavenly Hotels" %>
+                        </h6>
+                        <h5 class="card-title">
+                            <%=data.title%>
+                        </h5>
+                        <p class="card-text">
+                            <%=data.description%>
+                        </p>
+                        <p>
+                            &#8377; <%=data.price%>
+                        </p>
+                        <p>
+                            <%=data.location%>
+                        </p>
+                        <p>
+                            <%=data.country%>
+                        </p>
+                        <% if(currUser && data.owner && currUser._id.equals(data.owner._id) ) {%>
+                            <a href="/listing/edit/<%=data._id%>" class="btn btn-dark">Edit</a>
+                            <a href="/listing/delete/<%=data._id%>" class="btn btn-danger">Delete</a>
+                            <% } %>
+                    </div>
+                    <hr>
+                    <div class="mb-3">
+                        <h4>Leave a review</h4>
+                        <form action="/listing/<%=data._id%>/reviews" method="POST" class="needs-validation" novalidate>
+                            <label for="rating" class="form-label">Rating</label>
+                           <fieldset class="starability-slot">
+                            <input type="radio" id="no-rate" class="input-no-rate" name="rating" value="0" aria-label="No rating." />
+                            <input type="radio" id="first-rate1" name="rating" value="1" />
+                            <label for="first-rate1" title="Terrible">1 star</label>
+                            <input type="radio" id="first-rate2" name="rating" value="2" />
+                            <label for="first-rate2" title="Not good">2 stars</label>
+                            <input type="radio" id="first-rate3" name="rating" value="3" />
+                            <label for="first-rate3" title="Average">3 stars</label>
+                            <input type="radio" id="first-rate4" name="rating" value="4" />
+                            <label for="first-rate4" title="Very good">4 stars</label>
+                            <input type="radio" id="first-rate5" name="rating" value="5" checked />
+                            <label for="first-rate5" title="Amazing">5 stars</label>
+                            </fieldset>
+                            <textarea name="comment" id="comment" class="form-control" required></textarea>
+                            <div class="invalid-feedback">Please enter a comment</div>
+                            <br>
+                            <button type="submit" class="btn btn-outline-dark">Submit</button>
+                        </form>
+                    </div>
+                    <br><br>
+
+                    <div class="row col-120">
+                        <h4>All Reviews</h4>
+                        <% for(review of reviews) { %>
+                            <div class="card col-5 ms-2 mb-2 review-card">
+                                <div class="card-body ">
+                                    <p class="card-title"><b>
+                                            <%= review.author ? review.author.username : "Anonymous" %>
+                                        </b></p>
+                                    <p class="card-text mb-1">
+                                        <%= review.rating %> Stars
+                                    </p>
+                                    <p class="starability-result" data-rating="<%= review.rating %>">
+                                        
+                                    </p>
+                                    <p class="card-text mb-1">
+                                        <%= review.comment %>
+                                    </p>
+                                    <% if(currUser && review.author && review.author._id.equals(currUser._id)){%>
+                                        <button class="btn btn-sm btn-outline-dark re"> <a href="/listing/<%=data._id%>/reviews/<%= review._id %>/edit"
+                                                class="card-link">Edit</a></button>
+                                        <button class="btn btn-sm btn-danger rd"> <a
+                                                href="/listing/<%=data._id%>/reviews/<%= review._id %>/delete"
+                                                class="card-link">Delete</a>
+                                        </button>
+                                        <% } %>
+                                </div>
+                            </div>
+                            <% } %>
+                    </div>
+                    <div class="col-6">
+                        <div id="map">
+                            <%- include("../layout/map.ejs") %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+    </body>

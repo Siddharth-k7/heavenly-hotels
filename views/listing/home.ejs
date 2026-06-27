@@ -1,0 +1,39 @@
+<% layout("/layout/boilerplate") %>
+
+<div id="filtermain">
+    <% categories.forEach((item) => { %>
+        <a class="filter <%= category === item.name ? 'active-filter' : '' %>" href="/?category=<%= encodeURIComponent(item.name) %><%= typeof search !== 'undefined' && search ? '&search=' + encodeURIComponent(search) : '' %>">
+            <div class="icon"><i class="<%= item.icon %>"></i></div>
+            <p><%= item.name %></p>
+        </a>
+    <% }) %>
+</div>
+
+<% if (typeof search !== 'undefined' && search && datas.length === 0) { %>
+    <div class="alert alert-light border mt-3" role="alert">
+        No listings found for "<%= search %>".
+    </div>
+<% } %>
+
+<div class="listing-grid">
+    <% for (data of datas) { %>
+        <div class="card listing-card">
+            <a href="/listing/<%=data._id%>">
+                <img src="<%=data.image.url%>" class="card-img-top" alt="<%=data.title%>">
+            </a>
+            <div class="card-img-overlay"></div>
+            <div class="card-body">
+                <div class="listing-category">
+                    <i class="<%= data.categoryMeta.icon %>"></i>
+                    <span><%= data.category %></span>
+                </div>
+                <h6>
+                    <a href="/listing/<%=data._id%>"><%=data.title%></a>
+                </h6>
+                <p class="card-text">&#8377;<%=data.price.toLocaleString('en-IN')%>/night</p>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<script src="https://kit.fontawesome.com/69b3815793.js" crossorigin="anonymous"></script>
