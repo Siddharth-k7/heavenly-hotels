@@ -1,5 +1,19 @@
 {
   "version": 2,
-  "builds": [{ "src": "index.js", "use": "@vercel/node" }],
+  "builds": [
+    {
+      "src": "index.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "views/**",
+          "public/**",
+          "utils/**",
+          "models/**",
+          "router/**"
+        ]
+      }
+    }
+  ],
   "routes": [{ "src": "/(.*)", "dest": "index.js" }]
 }

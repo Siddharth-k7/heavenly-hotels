@@ -24,13 +24,9 @@ const { categories, categoryNames, addCategoryMeta } = require('./utils/listingC
 const port = process.env.PORT || 5300
 const dbUrl = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/airbnb"
 
-if (process.env.NODE_ENV !== 'production') {
-  app.listen(port, () => {
-    console.log(`Server is listening on port ${port}`)
-  })
-}
-
-module.exports = app
+app.listen(port, () => {
+  console.log(`Server is listening on port ${port}`)
+})
 main().then((res) => {
   console.log(res)
 }).catch((res) => {
