@@ -13,6 +13,7 @@ const Review = require('./review.js')
 const listing = require('./router/listing.js')
 const review = require('./router/review.js')
 const session = require('express-session')
+const MongoStore = require('connect-mongo')
 const flash = require('connect-flash')
 const passport = require('passport')
 const LocalStrategy = require('passport-local')
@@ -23,9 +24,13 @@ const { categories, categoryNames, addCategoryMeta } = require('./utils/listingC
 const port = process.env.PORT || 5300
 const dbUrl = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/airbnb"
 
-app.listen(port, () => {
-  console.log(`Server is listening on port ${port}`)
-})
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(port, () => {
+    console.log(`Server is listening on port ${port}`)
+  })
+}
+
+module.exports = app
 main().then((res) => {
   console.log(res)
 }).catch((res) => {
@@ -46,7 +51,11 @@ app.engine('ejs', ejsMate)
 app.use(session({
   secret: process.env.SESSION_SECRET || "devsecret",
   resave: false,
-  saveUninitialized: true,
+  saveUninitialized: false,
+  store: MongoStore.create({
+    mongoUrl: process.env.MONGO_URL || "mongodb://127.0.0.1:27017/airbnb",
+    touchAfter: 24 * 3600
+  }),
   cookie: {
     expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
     maxAge: 7 * 24 * 60 * 60 * 1000,
